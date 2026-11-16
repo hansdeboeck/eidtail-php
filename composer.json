@@ -1,0 +1,36 @@
+{
+    "name": "deboeck/eidtail-server",
+    "description": "Serverkant van eIDtail: aanmelden met de Belgische eID controleren, identiteitsgegevens en CMS-handtekeningen nakijken.",
+    "type": "library",
+    "license": "proprietary",
+    "keywords": ["eid", "belgie", "belgium", "eidtail", "authenticatie", "cms", "ocsp"],
+    "require": {
+        "php": ">=8.2",
+        "ext-openssl": "*",
+        "ext-sodium": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "suggest": {
+        "ext-curl": "Voor OCSP-verzoeken; zonder curl gebruikt het pakket file_get_contents met een stream context."
+    },
+    "autoload": {
+        "psr-4": {
+            "Deboeck\\Eidtail\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Deboeck\\Eidtail\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
