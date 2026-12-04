@@ -20,7 +20,7 @@ final class CertificateTest extends TestCase
         $roots = TrustStore::belgium()->roots();
         $names = array_map(static fn (Certificate $c) => $c->subjectValue('CN'), $roots);
         sort($names);
-        self::assertSame(['Belgium Root CA3', 'Belgium Root CA4'], $names);
+        self::assertSame(['Belgium Root CA3', 'Belgium Root CA4', 'Belgium Root CA6'], $names);
         foreach ($roots as $root) {
             self::assertTrue($root->isSelfSigned());
             self::assertTrue($root->isCa());

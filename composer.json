@@ -4,12 +4,14 @@
     "homepage": "https://deboeck.dev/eid",
     "type": "library",
     "license": "MIT",
-    "keywords": ["eid", "belgie", "belgium", "eidtail", "authenticatie", "cms", "ocsp"],
+    "keywords": ["eid", "belgie", "belgium", "eidtail", "authenticatie", "cms", "ocsp", "pades", "pdf"],
     "require": {
         "php": ">=8.2",
         "ext-openssl": "*",
         "ext-sodium": "*",
-        "ext-json": "*"
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-dom": "*"
     },
     "require-dev": {
         "phpunit/phpunit": "^11.5"

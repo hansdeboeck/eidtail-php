@@ -1,12 +1,14 @@
 # deboeck/eidtail-server
 
-PHP-pakket voor de serverkant van eIDtail. Hiermee controleer je wat een website via de browserextensie van een Belgische eID kreeg:
+PHP-pakket voor de serverkant van eIDtail. Hiermee controleer je wat een website via de browserextensie van een eID kreeg:
 
-- **aanmelden**: het antwoord van `eidtail.authenticate()` (handtekening, keten naar de Belgium Root CA, OCSP) en een pseudoniem per website;
-- **identiteit**: de ruwe kaartbestanden uit `readCard({ fields: [..., 'raw'] })`, ondertekend door het Rijksregister;
-- **documenten**: een losgekoppelde CMS-handtekening uit `sign({ format: 'cms' })`.
+- **aanmelden**: het antwoord van `eidtail.authenticate()` (handtekening, keten naar een vertrouwde CA, OCSP) en een pseudoniem per website;
+- **identiteit**: de ruwe kaartbestanden van een Belgische eID uit `readCard({ fields: [..., 'raw'] })`, ondertekend door het Rijksregister;
+- **documenten**: een losgekoppelde CMS-handtekening uit `sign({ format: 'cms' })`, en de PAdES-handtekeningen in een PDF.
 
-Vereisten: PHP 8.2 of nieuwer met `ext-openssl`, `ext-sodium` en `ext-json`. Er zijn geen andere afhankelijkheden. Met `ext-curl` worden OCSP-verzoeken via curl verstuurd, anders via `file_get_contents`.
+Standaard vertrouwt het pakket de Belgische eID (Belgium Root CA3, CA4 en CA6). Met de EU Trusted List komen de gekwalificeerde CA's van alle lidstaten erbij.
+
+Vereisten: PHP 8.2 of nieuwer met `ext-openssl`, `ext-sodium`, `ext-json`, `ext-mbstring` en `ext-dom`. Er zijn geen andere afhankelijkheden. Met `ext-curl` worden OCSP-verzoeken via curl verstuurd, anders via `file_get_contents`.
 
 ## Installatie
 
@@ -139,7 +141,8 @@ Elke fout is een `VerificationException`. `getMessage()` geeft een Nederlandse u
 | `REVOKED` | het certificaat is ingetrokken |
 | `REVOCATION_UNKNOWN` | de OCSP-responder kent het certificaat niet |
 | `REVOCATION_FAILED` | OCSP kon niet uitgevoerd worden (netwerk, ongeldig of verouderd antwoord) |
-| `DIGEST_MISMATCH` | de hash van de inhoud verschilt (CMS, foto) |
+| `DIGEST_MISMATCH` | de hash van de inhoud verschilt (CMS, PDF, foto, vertrouwenslijst) |
+| `NO_SIGNATURE` | de PDF of de vertrouwenslijst bevat geen handtekening |
 | `UNSUPPORTED` | een algoritme dat het pakket niet ondersteunt |
 
 Fouten in jouw eigen invoer (een herkomst zonder https, een uitdaging met een ongeldig formaat) geven een `InvalidArgumentException`.
@@ -210,14 +213,49 @@ $result->revocation;          // "good" of "unchecked"
 
 Gecontroleerd wordt: messageDigest tegen de hash van de inhoud, contentType, signingCertificateV2 als dat aanwezig is, de handtekening over de ondertekende attributen, de keten naar een vertrouwde root en OCSP. Standaard moet de keten nu geldig zijn; geef een derde argument mee om op een ander tijdstip te controleren. `signingTime` is wat de computer van de ondertekenaar opgaf, geen vertrouwd tijdstempel.
 
+## Handtekeningen in een PDF controleren
+
+```php
+use Deboeck\Eidtail\Pdf\PadesVerifier;
+
+$result = (new PadesVerifier())->verify($pdfBytes);
+
+$result->valid();                // elke handtekening klopt en de laatste dekt het hele bestand
+$result->modifiedAfterSigning(); // er staat iets in het bestand na de laatste handtekening
+foreach ($result->signatures as $signature) {
+    $signature->subFilter;       // "ETSI.CAdES.detached" of "adbe.pkcs7.detached"
+    $signature->coversWholeFile;
+    $signature->name;            // /Name, /Reason, /Location en /M (time) uit de PDF
+    $signature->result;          // CmsResult, of null
+    $signature->error;           // VerificationException, of null
+}
+```
+
+Per handtekening wordt het `/ByteRange` gelezen, de CMS in `/Contents` gecontroleerd over precies die bytes (handtekening, keten, OCSP) en nagegaan of ze het hele bestand dekt. De keten moet geldig zijn op het tijdstip `/M` van de handtekening; geef een tweede argument mee voor een ander tijdstip. Een PDF zonder handtekening geeft `NO_SIGNATURE`.
+
+## EU Trusted List
+
+```php
+use Deboeck\Eidtail\TrustedList\TrustedLists;
+
+$lists = new TrustedLists(storage_path('app/eidtail/trusted-lists.json'));
+$lists->refresh();               // geplande taak, bv. dagelijks; ['updated' => [...], 'failed' => [...]]
+$trust = $lists->trustStore();   // of ->trustStore(['BE', 'EE', 'LU'])
+
+$verifier = new Verifier($trust);
+```
+
+`refresh()` haalt de Europese lijst van lijsten op en controleert haar XML-handtekening met de certificaten van de Europese Commissie die in het pakket zitten (`resources/lotl`), en met de certificaten die een eerder gecontroleerde lijst aankondigde. Daarna elke nationale lijst, gecontroleerd met de certificaten die de lijst van lijsten voor dat land vermeldt. Uit elke nationale lijst komen de gekwalificeerde CA's (`CA/QC`, status `granted`). Een land dat niet lukt, houdt zijn laatste goede versie; lukt de lijst van lijsten zelf niet, dan blijft de cache ongewijzigd en gooit `refresh()` een uitzondering. `summary()` toont per land het aantal CA's, het volgnummer en de volgende update.
+
+De lijst bevat ook CA's die geen identiteitskaarten uitgeven (bv. voor zegels of websitecertificaten). Wie enkel kaarten wil aanvaarden, beperkt de landen of gebruikt `TrustStore::belgium()`.
+
 ## Wat niet kan, en waar je op moet letten
 
-- **De EC-root voor nieuwe kaarten zit er niet bij.** Kaarten met applet 1.8 gebruiken EC-sleutels onder een nieuwere Belgium Root CA. Dat certificaat was niet te vinden op certs.eid.belgium.be toen dit pakket gemaakt werd. Haal het zelf bij een betrouwbare bron (repository.eid.belgium.be), controleer de vingerafdruk, en voeg het toe met `TrustStore::belgium()->withRoot(...)`. Zonder die root worden nieuwe kaarten geweigerd met `CHAIN_UNTRUSTED`.
-- **Belgium Root CA3 verloopt op 28 januari 2028**, CA4 op 22 oktober 2032. Kaarten onder een verlopen root worden geweigerd.
+- **Belgium Root CA3 verloopt op 28 januari 2028**, CA4 op 22 oktober 2032 en CA6 op 3 juni 2040. Kaarten onder een verlopen root worden geweigerd.
 - **Een pseudoniem is geen anonimiteit.** Er zijn maar ongeveer 36 miljoen geldige rijksregisternummers. scrypt maakt terugrekenen duur, maar niet onmogelijk, en wie de geboortedatum en het geslacht kent, heeft nog maar een paar honderd pogingen nodig. Vraag dus niet tegelijk `pseudonym` en `identity` als je de identiteit niet nodig hebt. Zie de README in de root van de repository.
 - **De uitdaging bewaren en eenmalig maken is jouw taak.** Het pakket heeft geen opslag.
 - **OCSP** is getest tegen `openssl ocsp`, nog niet tegen de echte responder van de Belgische eID. Een ingetrokken kaart wordt enkel herkend als OCSP aan staat.
-- **CMS**: enkel losgekoppelde handtekeningen met één ondertekenaar, RSA PKCS#1 v1.5 of ECDSA; geen RSA-PSS, geen tijdstempels (CAdES-T) en geen PAdES-controle van een PDF.
+- **CMS**: enkel losgekoppelde handtekeningen met één ondertekenaar, RSA PKCS#1 v1.5 of ECDSA; geen RSA-PSS en geen tijdstempels (CAdES-T, PAdES-T).
 - Getest met de simulatorkaart van eIDtail en een test-PKI, nog niet met echte kaarten.
 
 ## Ontwikkelen

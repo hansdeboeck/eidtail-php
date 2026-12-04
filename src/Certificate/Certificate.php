@@ -17,6 +17,9 @@ use Deboeck\Eidtail\VerificationException;
  */
 final class Certificate
 {
+    private const OID_RSA_ENCRYPTION = '1.2.840.113549.1.1.1';
+    private const OID_RSASSA_PSS = '1.2.840.113549.1.1.10';
+
     public const KU_DIGITAL_SIGNATURE = 0;
     public const KU_NON_REPUDIATION = 1;
     public const KU_KEY_ENCIPHERMENT = 2;
@@ -171,15 +174,45 @@ final class Certificate
         return $this->publicKey;
     }
 
-    /** 'rsa' of 'ec'. */
+    /** 'rsa', 'ec' of 'rsa-pss' (een RSA-sleutel die enkel voor RSASSA-PSS mag dienen). */
     public function keyType(): string
     {
         $details = openssl_pkey_get_details($this->publicKey());
         return match ($details['type'] ?? null) {
             OPENSSL_KEYTYPE_RSA => 'rsa',
             OPENSSL_KEYTYPE_EC => 'ec',
-            default => throw new VerificationException(VerificationException::UNSUPPORTED, 'Enkel RSA- en EC-sleutels worden ondersteund'),
+            default => $this->spkiAlgorithm() === self::OID_RSASSA_PSS
+                ? 'rsa-pss'
+                : throw new VerificationException(VerificationException::UNSUPPORTED, 'Enkel RSA- en EC-sleutels worden ondersteund'),
         };
+    }
+
+    /**
+     * De RSA-sleutel voor een ruwe RSA-bewerking. Bij een RSASSA-PSS-sleutel
+     * (die OpenSSL in PHP niet als RSA herkent) dezelfde modulus en exponent
+     * onder rsaEncryption.
+     */
+    public function rsaPublicKey(): \OpenSSLAsymmetricKey
+    {
+        $type = $this->keyType();
+        if ($type === 'rsa') {
+            return $this->publicKey();
+        }
+        if ($type !== 'rsa-pss') {
+            throw new VerificationException(VerificationException::UNSUPPORTED, 'Dit is geen RSA-sleutel');
+        }
+        $spki = Der::sequence(Der::sequence(Der::oid(self::OID_RSA_ENCRYPTION), Der::null()), Der::decode($this->subjectPublicKeyInfoDer)->child(1)->raw);
+        $key = openssl_pkey_get_public("-----BEGIN PUBLIC KEY-----\n" . chunk_split(base64_encode($spki), 64, "\n") . "-----END PUBLIC KEY-----\n");
+        if ($key === false) {
+            self::clearOpenSslErrors();
+            throw new VerificationException(VerificationException::UNSUPPORTED, 'De RSASSA-PSS-sleutel kon niet gelezen worden');
+        }
+        return $key;
+    }
+
+    private function spkiAlgorithm(): string
+    {
+        return Der::decode($this->subjectPublicKeyInfoDer)->child(0)->child(0)->asOid();
     }
 
     public function keyBits(): int

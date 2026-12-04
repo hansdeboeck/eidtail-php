@@ -37,6 +37,8 @@ final class VerificationException extends \RuntimeException
     public const REVOCATION_FAILED = 'REVOCATION_FAILED';
     /** De berekende hash van de inhoud komt niet overeen (CMS messageDigest, foto, ...). */
     public const DIGEST_MISMATCH = 'DIGEST_MISMATCH';
+    /** Het document bevat geen handtekening. */
+    public const NO_SIGNATURE = 'NO_SIGNATURE';
     /** Een algoritme dat dit pakket niet ondersteunt. */
     public const UNSUPPORTED = 'UNSUPPORTED';
 

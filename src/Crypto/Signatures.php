@@ -75,6 +75,57 @@ final class Signatures
     }
 
     /**
+     * RSASSA-PSS met MGF1 over dezelfde hash (RFC 8017, 9.1.2). openssl_verify
+     * kent geen PSS, dus de RSA-bewerking gebeurt zonder padding en de
+     * controle van de codering hier. De lengte van het zout volgt uit de
+     * codering zelf.
+     */
+    public static function verifyRsaPss(string $data, string $signature, \OpenSSLAsymmetricKey $key, string $hash): bool
+    {
+        $details = openssl_pkey_get_details($key);
+        if (!is_array($details) || ($details['type'] ?? null) !== OPENSSL_KEYTYPE_RSA) {
+            return false;
+        }
+        $modBits = (int) $details['bits'];
+        $k = intdiv($modBits + 7, 8);
+        if (strlen($signature) !== $k) {
+            return false;
+        }
+        $decrypted = '';
+        $ok = @openssl_public_decrypt($signature, $decrypted, $key, OPENSSL_NO_PADDING);
+        Certificate::clearOpenSslErrors();
+        if (!$ok) {
+            return false;
+        }
+        $emBits = $modBits - 1;
+        $emLen = intdiv($emBits + 7, 8);
+        $em = substr(str_pad($decrypted, $k, "\0", STR_PAD_LEFT), $k - $emLen);
+        $hLen = strlen(hash($hash, '', true));
+        if ($emLen < $hLen + 2 || $em[$emLen - 1] !== "\xbc") {
+            return false;
+        }
+        $maskedDb = substr($em, 0, $emLen - $hLen - 1);
+        $h = substr($em, $emLen - $hLen - 1, $hLen);
+        $unusedBits = 8 * $emLen - $emBits;
+        $topMask = $unusedBits === 0 ? 0 : (0xff << (8 - $unusedBits)) & 0xff;
+        if ((ord($maskedDb[0]) & $topMask) !== 0) {
+            return false;
+        }
+        $mask = '';
+        for ($counter = 0; strlen($mask) < strlen($maskedDb); $counter++) {
+            $mask .= hash($hash, $h . pack('N', $counter), true);
+        }
+        $db = $maskedDb ^ substr($mask, 0, strlen($maskedDb));
+        $db[0] = chr(ord($db[0]) & (0xff >> $unusedBits));
+        $separator = strpos($db, "\x01");
+        if ($separator === false || trim(substr($db, 0, $separator), "\0") !== '') {
+            return false;
+        }
+        $salt = substr($db, $separator + 1);
+        return hash_equals($h, hash($hash, str_repeat("\0", 8) . hash($hash, $data, true) . $salt, true));
+    }
+
+    /**
      * Probeer meerdere hashes, en bij EC zowel DER als r||s.
      *
      * @param list<string> $hashes OpenSSL-namen, bv. ['sha256', 'sha1']

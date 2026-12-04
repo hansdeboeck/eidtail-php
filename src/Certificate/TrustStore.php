@@ -5,14 +5,15 @@ declare(strict_types=1);
 namespace Deboeck\Eidtail\Certificate;
 
 /**
- * De rootcertificaten die je vertrouwt.
+ * De certificaten die je vertrouwt.
  *
- * Standaard Belgium Root CA3 en CA4 (meegeleverd in resources/roots). De
- * nieuwere EC-root voor kaarten met applet 1.8 zit er niet bij: voeg die zelf
- * toe met withRoot() zodra je het certificaat van een betrouwbare bron hebt.
+ * Standaard Belgium Root CA3, CA4 en CA6 (meegeleverd in resources/roots; CA6
+ * is de EC-root voor kaarten met applet 1.8). Met TrustedLists komen de
+ * gekwalificeerde CA's uit de EU Trusted List erbij.
  *
- * Enkel zelfondertekende certificaten zijn toegelaten. Een certificaat wordt
- * herkend op zijn SHA-256-vingerafdruk.
+ * Een root moet zelfondertekend zijn. Een anker (withAnchors) mag ook een
+ * tussenliggende CA zijn: de EU Trusted List vermeldt vaak de uitgevende CA in
+ * plaats van de root. Een certificaat wordt herkend op zijn SHA-256-vingerafdruk.
  */
 final class TrustStore
 {
@@ -27,7 +28,7 @@ final class TrustStore
         }
     }
 
-    /** Belgium Root CA3 en CA4. */
+    /** Belgium Root CA3, CA4 en CA6. */
     public static function belgium(): self
     {
         $dir = dirname(__DIR__, 2) . '/resources/roots';
@@ -68,6 +69,22 @@ final class TrustStore
         return $clone;
     }
 
+    /**
+     * Een kopie met extra vertrouwde certificaten die geen root hoeven te zijn,
+     * zoals de gekwalificeerde CA's uit een vertrouwenslijst. Gebruik dit enkel
+     * voor certificaten uit een gecontroleerde bron.
+     *
+     * @param iterable<Certificate|string> $anchors
+     */
+    public function withAnchors(iterable $anchors): self
+    {
+        $clone = clone $this;
+        foreach ($anchors as $anchor) {
+            $clone->add($anchor, false);
+        }
+        return $clone;
+    }
+
     public function contains(Certificate $cert): bool
     {
         return isset($this->roots[$cert->fingerprint()]);
@@ -79,16 +96,16 @@ final class TrustStore
         return array_values($this->roots);
     }
 
-    /** @return list<Certificate> roots waarvan de naam overeenkomt met de issuer van $cert */
+    /** @return list<Certificate> vertrouwde certificaten waarvan de naam overeenkomt met de issuer van $cert */
     public function candidatesFor(Certificate $cert): array
     {
         return array_values(array_filter($this->roots, static fn (Certificate $r) => $r->subjectDer === $cert->issuerDer));
     }
 
-    private function add(Certificate|string $root): void
+    private function add(Certificate|string $root, bool $requireSelfSigned = true): void
     {
         $cert = $root instanceof Certificate ? $root : Certificate::load($root);
-        if (!$cert->isSelfSigned()) {
+        if ($requireSelfSigned && !$cert->isSelfSigned()) {
             throw new \InvalidArgumentException(sprintf(
                 'Het certificaat "%s" is niet zelfondertekend en kan geen vertrouwde root zijn',
                 $cert->subjectValue('CN') ?? $cert->fingerprint(),
