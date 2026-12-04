@@ -1,8 +1,9 @@
 {
     "name": "deboeck/eidtail-server",
-    "description": "Serverkant van eIDtail: aanmelden met de Belgische eID controleren, identiteitsgegevens en CMS-handtekeningen nakijken.",
+    "description": "Serverkant van eIDtail: aanmelden met de eID controleren, identiteitsgegevens en CMS-handtekeningen nakijken.",
+    "homepage": "https://deboeck.dev/eid",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "keywords": ["eid", "belgie", "belgium", "eidtail", "authenticatie", "cms", "ocsp"],
     "require": {
         "php": ">=8.2",

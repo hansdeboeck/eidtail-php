@@ -48,7 +48,6 @@ final class HttpClient
         $response = curl_exec($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         $error = curl_error($ch);
-        curl_close($ch);
         if (!is_string($response)) {
             throw new VerificationException(VerificationException::REVOCATION_FAILED, sprintf('De OCSP-responder %s is niet bereikbaar: %s', $url, $error));
         }

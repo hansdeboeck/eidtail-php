@@ -14,15 +14,6 @@ Vereisten: PHP 8.2 of nieuwer met `ext-openssl`, `ext-sodium` en `ext-json`. Er 
 composer require deboeck/eidtail-server
 ```
 
-Zolang het pakket niet op Packagist staat, kan je het als pad-repository toevoegen:
-
-```json
-{
-    "repositories": [{ "type": "path", "url": "../eidtail/packages/php" }],
-    "require": { "deboeck/eidtail-server": "*" }
-}
-```
-
 ## Aanmelden met eID
 
 Het verloop:
@@ -236,4 +227,8 @@ composer install
 composer test
 ```
 
-De tests gebruiken `tests/fixtures/simulator.json`, gemaakt met `node packages/php/tests/fixtures/generate.js` vanuit de root van de repository. De OCSP-tests starten een `openssl ocsp`-responder op een vrije poort en worden overgeslagen als `openssl` er niet is.
+De tests gebruiken `tests/fixtures/simulator.json`, gemaakt met `node scripts/php-fixtures.js` in de eidtail-repo (met de simulatorkaart van de app). De OCSP-tests starten een `openssl ocsp`-responder op een vrije poort en worden overgeslagen als `openssl` er niet is.
+
+## Licentie
+
+MIT.
