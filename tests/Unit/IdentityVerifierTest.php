@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Unit;
+namespace HansDeBoeck\Eidtail\Tests\Unit;
 
-use Deboeck\Eidtail\Certificate\TrustStore;
-use Deboeck\Eidtail\Clock\FixedClock;
-use Deboeck\Eidtail\Identity\Dates;
-use Deboeck\Eidtail\Identity\Verifier;
-use Deboeck\Eidtail\Tests\Support\Fixtures;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Certificate\TrustStore;
+use HansDeBoeck\Eidtail\Clock\FixedClock;
+use HansDeBoeck\Eidtail\Identity\Dates;
+use HansDeBoeck\Eidtail\Identity\Verifier;
+use HansDeBoeck\Eidtail\Tests\Support\Fixtures;
+use HansDeBoeck\Eidtail\VerificationException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

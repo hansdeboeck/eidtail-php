@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Certificate;
+namespace HansDeBoeck\Eidtail\Certificate;
 
-use Deboeck\Eidtail\Asn1\Asn1Exception;
-use Deboeck\Eidtail\Asn1\Der;
-use Deboeck\Eidtail\Asn1\Node;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Asn1\Asn1Exception;
+use HansDeBoeck\Eidtail\Asn1\Der;
+use HansDeBoeck\Eidtail\Asn1\Node;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /**
  * Een X.509-certificaat, met de velden die dit pakket nodig heeft.

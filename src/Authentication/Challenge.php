@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Authentication;
+namespace HansDeBoeck\Eidtail\Authentication;
 
-use Deboeck\Eidtail\Crypto\Signatures;
+use HansDeBoeck\Eidtail\Crypto\Signatures;
 
 /**
  * Een willekeurige uitdaging voor eidtail.authenticate().

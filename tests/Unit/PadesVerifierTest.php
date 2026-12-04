@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Unit;
+namespace HansDeBoeck\Eidtail\Tests\Unit;
 
-use Deboeck\Eidtail\Pdf\PadesVerifier;
-use Deboeck\Eidtail\Revocation\NullChecker;
-use Deboeck\Eidtail\Tests\Support\Fixtures;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Pdf\PadesVerifier;
+use HansDeBoeck\Eidtail\Revocation\NullChecker;
+use HansDeBoeck\Eidtail\Tests\Support\Fixtures;
+use HansDeBoeck\Eidtail\VerificationException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

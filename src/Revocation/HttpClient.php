@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Revocation;
+namespace HansDeBoeck\Eidtail\Revocation;
 
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /**
  * Minimale HTTP POST, met ext-curl als die er is en anders met

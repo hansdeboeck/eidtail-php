@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Revocation;
+namespace HansDeBoeck\Eidtail\Revocation;
 
-use Deboeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
 
 /**
  * Controleert niets. Enkel voor tests en ontwikkeling: zonder

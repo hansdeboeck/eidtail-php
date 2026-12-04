@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail;
+namespace HansDeBoeck\Eidtail;
 
 /**
  * Een controle is mislukt. De boodschap is bedoeld voor logboeken en

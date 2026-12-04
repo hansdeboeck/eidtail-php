@@ -1,4 +1,4 @@
-# deboeck/eidtail-server
+# hansdeboeck/eidtail-server
 
 PHP-pakket voor de serverkant van eIDtail. Hiermee controleer je wat een website via de browserextensie van een eID kreeg:
 
@@ -13,7 +13,7 @@ Vereisten: PHP 8.2 of nieuwer met `ext-openssl`, `ext-sodium`, `ext-json`, `ext-
 ## Installatie
 
 ```bash
-composer require deboeck/eidtail-server
+composer require hansdeboeck/eidtail-server
 ```
 
 ## Aanmelden met eID
@@ -33,9 +33,9 @@ De `Verifier` bouwt het ondertekende bericht zelf opnieuw op met de herkomst en 
 ```php
 // routes/web.php
 use App\Models\User;
-use Deboeck\Eidtail\Authentication\Challenge;
-use Deboeck\Eidtail\Authentication\Verifier;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Authentication\Challenge;
+use HansDeBoeck\Eidtail\Authentication\Verifier;
+use HansDeBoeck\Eidtail\VerificationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -111,8 +111,8 @@ Het rijksregisternummer wordt enkel gebruikt om het pseudoniem te berekenen. Vra
 ### Instellingen
 
 ```php
-use Deboeck\Eidtail\Certificate\TrustStore;
-use Deboeck\Eidtail\Revocation\OcspChecker;
+use HansDeBoeck\Eidtail\Certificate\TrustStore;
+use HansDeBoeck\Eidtail\Revocation\OcspChecker;
 
 $verifier = (new Verifier())
     ->withMaxClockSkew(120)                          // tijdmarge in seconden, beide kanten (standaard 300)
@@ -150,7 +150,7 @@ Fouten in jouw eigen invoer (een herkomst zonder https, een uitdaging met een on
 ## Pseudoniem zelf berekenen
 
 ```php
-use Deboeck\Eidtail\Pseudonym;
+use HansDeBoeck\Eidtail\Pseudonym;
 
 Pseudonym::derive('90010128530', 'BE', 'https://login.voorbeeld.be');
 // "Pc4bUUHsMjr8OyIGZCUtorZvy3m07WFPBj4CyeHJDes"
@@ -168,7 +168,7 @@ await post('/eid/identiteit', data);
 ```
 
 ```php
-use Deboeck\Eidtail\Identity\Verifier as IdentityVerifier;
+use HansDeBoeck\Eidtail\Identity\Verifier as IdentityVerifier;
 
 $identity = (new IdentityVerifier())->verify($request->json()->all());
 
@@ -199,7 +199,7 @@ const sig = await eidtail.sign({ data: pdfBytes, hashAlgorithm: 'SHA-256', forma
 ```
 
 ```php
-use Deboeck\Eidtail\Signature\CmsVerifier;
+use HansDeBoeck\Eidtail\Signature\CmsVerifier;
 
 $result = (new CmsVerifier())->verify($cms, $pdfBytes);   // $cms: base64, PEM of DER
 
@@ -216,7 +216,7 @@ Gecontroleerd wordt: messageDigest tegen de hash van de inhoud, contentType, sig
 ## Handtekeningen in een PDF controleren
 
 ```php
-use Deboeck\Eidtail\Pdf\PadesVerifier;
+use HansDeBoeck\Eidtail\Pdf\PadesVerifier;
 
 $result = (new PadesVerifier())->verify($pdfBytes);
 
@@ -236,7 +236,7 @@ Per handtekening wordt het `/ByteRange` gelezen, de CMS in `/Contents` gecontrol
 ## EU Trusted List
 
 ```php
-use Deboeck\Eidtail\TrustedList\TrustedLists;
+use HansDeBoeck\Eidtail\TrustedList\TrustedLists;
 
 $lists = new TrustedLists(storage_path('app/eidtail/trusted-lists.json'));
 $lists->refresh();               // geplande taak, bv. dagelijks; ['updated' => [...], 'failed' => [...]]

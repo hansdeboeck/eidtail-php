@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Clock;
+namespace HansDeBoeck\Eidtail\Clock;
 
 /** Altijd hetzelfde tijdstip; handig voor tests. */
 final class FixedClock implements Clock

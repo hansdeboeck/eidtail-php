@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Crypto;
+namespace HansDeBoeck\Eidtail\Crypto;
 
-use Deboeck\Eidtail\Asn1\Asn1Exception;
-use Deboeck\Eidtail\Asn1\Der;
-use Deboeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\Asn1\Asn1Exception;
+use HansDeBoeck\Eidtail\Asn1\Der;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
 
 /** Hulpfuncties rond handtekeningen (RSA PKCS#1 v1.5 en ECDSA). */
 final class Signatures

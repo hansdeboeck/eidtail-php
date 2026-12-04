@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\TrustedList;
+namespace HansDeBoeck\Eidtail\TrustedList;
 
-use Deboeck\Eidtail\Certificate\Certificate;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /**
  * Leest de inhoud van een vertrouwenslijst (ETSI TS 119 612): de verwijzingen

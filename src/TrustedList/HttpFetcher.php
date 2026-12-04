@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\TrustedList;
+namespace HansDeBoeck\Eidtail\TrustedList;
 
 /**
  * HTTP GET met ext-curl, of met file_get_contents als curl er niet is.

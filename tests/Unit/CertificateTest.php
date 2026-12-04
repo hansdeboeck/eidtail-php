@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Unit;
+namespace HansDeBoeck\Eidtail\Tests\Unit;
 
-use Deboeck\Eidtail\Asn1\Der;
-use Deboeck\Eidtail\Certificate\Certificate;
-use Deboeck\Eidtail\Certificate\ChainValidator;
-use Deboeck\Eidtail\Certificate\TrustStore;
-use Deboeck\Eidtail\Crypto\Signatures;
-use Deboeck\Eidtail\Tests\Support\Fixtures;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Asn1\Der;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\Certificate\ChainValidator;
+use HansDeBoeck\Eidtail\Certificate\TrustStore;
+use HansDeBoeck\Eidtail\Crypto\Signatures;
+use HansDeBoeck\Eidtail\Tests\Support\Fixtures;
+use HansDeBoeck\Eidtail\VerificationException;
 use PHPUnit\Framework\TestCase;
 
 final class CertificateTest extends TestCase

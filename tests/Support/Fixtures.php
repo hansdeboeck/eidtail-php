@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Support;
+namespace HansDeBoeck\Eidtail\Tests\Support;
 
-use Deboeck\Eidtail\Certificate\TrustStore;
-use Deboeck\Eidtail\Clock\FixedClock;
+use HansDeBoeck\Eidtail\Certificate\TrustStore;
+use HansDeBoeck\Eidtail\Clock\FixedClock;
 
 /** Toegang tot tests/fixtures/simulator.json. */
 final class Fixtures

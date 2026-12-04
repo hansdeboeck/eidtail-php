@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Asn1;
+namespace HansDeBoeck\Eidtail\Asn1;
 
 /**
  * Kleine DER-encoder en -decoder, net genoeg voor X.509, CMS en OCSP.

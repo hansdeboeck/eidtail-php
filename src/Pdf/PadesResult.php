@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Pdf;
+namespace HansDeBoeck\Eidtail\Pdf;
 
 /** Alle handtekeningen in een PDF, in de volgorde van het bestand. */
 final class PadesResult

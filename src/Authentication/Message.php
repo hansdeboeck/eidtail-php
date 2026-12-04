@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Authentication;
+namespace HansDeBoeck\Eidtail\Authentication;
 
 /**
  * De exacte bytes die de kaart ondertekent bij "aanmelden met eID":

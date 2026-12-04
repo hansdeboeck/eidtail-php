@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Unit;
+namespace HansDeBoeck\Eidtail\Tests\Unit;
 
-use Deboeck\Eidtail\Certificate\Certificate;
-use Deboeck\Eidtail\Clock\FixedClock;
-use Deboeck\Eidtail\TrustedList\Fetcher;
-use Deboeck\Eidtail\TrustedList\TrustedLists;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\Clock\FixedClock;
+use HansDeBoeck\Eidtail\TrustedList\Fetcher;
+use HansDeBoeck\Eidtail\TrustedList\TrustedLists;
+use HansDeBoeck\Eidtail\VerificationException;
 use PHPUnit\Framework\TestCase;
 
 /**

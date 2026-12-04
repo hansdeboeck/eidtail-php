@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Identity;
+namespace HansDeBoeck\Eidtail\Identity;
 
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /**
  * TLV-formaat van de Belgische eID-bestanden (identiteit, adres).

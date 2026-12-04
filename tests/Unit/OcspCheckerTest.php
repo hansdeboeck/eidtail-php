@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Unit;
+namespace HansDeBoeck\Eidtail\Tests\Unit;
 
-use Deboeck\Eidtail\Asn1\Der;
-use Deboeck\Eidtail\Authentication\Verifier;
-use Deboeck\Eidtail\Certificate\Certificate;
-use Deboeck\Eidtail\Revocation\HttpClient;
-use Deboeck\Eidtail\Revocation\OcspChecker;
-use Deboeck\Eidtail\Tests\Support\Fixtures;
-use Deboeck\Eidtail\Tests\Support\OcspResponder;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Asn1\Der;
+use HansDeBoeck\Eidtail\Authentication\Verifier;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\Revocation\HttpClient;
+use HansDeBoeck\Eidtail\Revocation\OcspChecker;
+use HansDeBoeck\Eidtail\Tests\Support\Fixtures;
+use HansDeBoeck\Eidtail\Tests\Support\OcspResponder;
+use HansDeBoeck\Eidtail\VerificationException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

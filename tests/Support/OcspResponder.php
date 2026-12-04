@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Support;
+namespace HansDeBoeck\Eidtail\Tests\Support;
 
 /**
  * Start een echte `openssl ocsp`-responder op een vrije poort, met de test-CA

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\TrustedList;
+namespace HansDeBoeck\Eidtail\TrustedList;
 
-use Deboeck\Eidtail\Certificate\Certificate;
-use Deboeck\Eidtail\Crypto\Signatures;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\Crypto\Signatures;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /**
  * Controleert de XML-handtekening (XMLDSig, enveloped, XAdES) van een

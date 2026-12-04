@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Signature;
+namespace HansDeBoeck\Eidtail\Signature;
 
-use Deboeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
 
 /** Resultaat van een geldige CMS-handtekening. */
 final class CmsResult

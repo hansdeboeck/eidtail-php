@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Identity;
+namespace HansDeBoeck\Eidtail\Identity;
 
 /**
  * Gegevens uit de ruwe kaartbestanden, na controle van de handtekeningen van

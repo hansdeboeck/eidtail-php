@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Unit;
+namespace HansDeBoeck\Eidtail\Tests\Unit;
 
-use Deboeck\Eidtail\Pseudonym;
-use Deboeck\Eidtail\Tests\Support\Fixtures;
+use HansDeBoeck\Eidtail\Pseudonym;
+use HansDeBoeck\Eidtail\Tests\Support\Fixtures;
 use PHPUnit\Framework\TestCase;
 
 final class PseudonymTest extends TestCase

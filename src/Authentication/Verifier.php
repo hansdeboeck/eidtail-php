@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Authentication;
+namespace HansDeBoeck\Eidtail\Authentication;
 
-use Deboeck\Eidtail\Certificate\Certificate;
-use Deboeck\Eidtail\Certificate\ChainValidator;
-use Deboeck\Eidtail\Certificate\TrustStore;
-use Deboeck\Eidtail\Clock\Clock;
-use Deboeck\Eidtail\Clock\SystemClock;
-use Deboeck\Eidtail\Crypto\Signatures;
-use Deboeck\Eidtail\Origin;
-use Deboeck\Eidtail\Pseudonym;
-use Deboeck\Eidtail\Revocation\Checker;
-use Deboeck\Eidtail\Revocation\OcspChecker;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\Certificate\ChainValidator;
+use HansDeBoeck\Eidtail\Certificate\TrustStore;
+use HansDeBoeck\Eidtail\Clock\Clock;
+use HansDeBoeck\Eidtail\Clock\SystemClock;
+use HansDeBoeck\Eidtail\Crypto\Signatures;
+use HansDeBoeck\Eidtail\Origin;
+use HansDeBoeck\Eidtail\Pseudonym;
+use HansDeBoeck\Eidtail\Revocation\Checker;
+use HansDeBoeck\Eidtail\Revocation\OcspChecker;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /**
  * Controleert het antwoord van eidtail.authenticate().

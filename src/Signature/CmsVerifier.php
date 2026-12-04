@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Signature;
+namespace HansDeBoeck\Eidtail\Signature;
 
-use Deboeck\Eidtail\Asn1\Asn1Exception;
-use Deboeck\Eidtail\Asn1\Der;
-use Deboeck\Eidtail\Asn1\Node;
-use Deboeck\Eidtail\Certificate\Certificate;
-use Deboeck\Eidtail\Certificate\ChainValidator;
-use Deboeck\Eidtail\Certificate\TrustStore;
-use Deboeck\Eidtail\Clock\Clock;
-use Deboeck\Eidtail\Clock\SystemClock;
-use Deboeck\Eidtail\Crypto\Signatures;
-use Deboeck\Eidtail\Revocation\Checker;
-use Deboeck\Eidtail\Revocation\OcspChecker;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Asn1\Asn1Exception;
+use HansDeBoeck\Eidtail\Asn1\Der;
+use HansDeBoeck\Eidtail\Asn1\Node;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\Certificate\ChainValidator;
+use HansDeBoeck\Eidtail\Certificate\TrustStore;
+use HansDeBoeck\Eidtail\Clock\Clock;
+use HansDeBoeck\Eidtail\Clock\SystemClock;
+use HansDeBoeck\Eidtail\Crypto\Signatures;
+use HansDeBoeck\Eidtail\Revocation\Checker;
+use HansDeBoeck\Eidtail\Revocation\OcspChecker;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /**
  * Controleert een losgekoppelde (detached) CMS SignedData-handtekening, zoals

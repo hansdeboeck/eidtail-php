@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Unit;
+namespace HansDeBoeck\Eidtail\Tests\Unit;
 
-use Deboeck\Eidtail\Authentication\Challenge;
-use Deboeck\Eidtail\Authentication\Message;
-use Deboeck\Eidtail\Tests\Support\Fixtures;
+use HansDeBoeck\Eidtail\Authentication\Challenge;
+use HansDeBoeck\Eidtail\Authentication\Message;
+use HansDeBoeck\Eidtail\Tests\Support\Fixtures;
 use PHPUnit\Framework\TestCase;
 
 final class ChallengeTest extends TestCase

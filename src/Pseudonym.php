@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail;
+namespace HansDeBoeck\Eidtail;
 
-use Deboeck\Eidtail\Crypto\Signatures;
+use HansDeBoeck\Eidtail\Crypto\Signatures;
 
 /**
  * Pseudoniem per website, exact zoals de app het berekent (versie 1).

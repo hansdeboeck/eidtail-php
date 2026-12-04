@@ -1,5 +1,5 @@
 {
-    "name": "deboeck/eidtail-server",
+    "name": "hansdeboeck/eidtail-server",
     "description": "Serverkant van eIDtail: aanmelden met de eID controleren, identiteitsgegevens en CMS-handtekeningen nakijken.",
     "homepage": "https://deboeck.dev/eid",
     "type": "library",
@@ -21,12 +21,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Deboeck\\Eidtail\\": "src/"
+            "HansDeBoeck\\Eidtail\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Deboeck\\Eidtail\\Tests\\": "tests/"
+            "HansDeBoeck\\Eidtail\\Tests\\": "tests/"
         }
     },
     "scripts": {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Revocation;
+namespace HansDeBoeck\Eidtail\Revocation;
 
-use Deboeck\Eidtail\Certificate\Certificate;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /** Controleert of een certificaat ingetrokken is. */
 interface Checker

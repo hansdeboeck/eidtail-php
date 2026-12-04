@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Certificate;
+namespace HansDeBoeck\Eidtail\Certificate;
 
 /**
  * De certificaten die je vertrouwt.

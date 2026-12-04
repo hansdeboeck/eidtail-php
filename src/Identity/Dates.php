@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Identity;
+namespace HansDeBoeck\Eidtail\Identity;
 
 /** Datums zoals ze op de Belgische eID staan. */
 final class Dates

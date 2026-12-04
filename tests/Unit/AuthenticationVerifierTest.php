@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Unit;
+namespace HansDeBoeck\Eidtail\Tests\Unit;
 
-use Deboeck\Eidtail\Authentication\Verifier;
-use Deboeck\Eidtail\Certificate\TrustStore;
-use Deboeck\Eidtail\Revocation\NullChecker;
-use Deboeck\Eidtail\Signature\CmsVerifier;
-use Deboeck\Eidtail\Tests\Support\Fixtures;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Authentication\Verifier;
+use HansDeBoeck\Eidtail\Certificate\TrustStore;
+use HansDeBoeck\Eidtail\Revocation\NullChecker;
+use HansDeBoeck\Eidtail\Signature\CmsVerifier;
+use HansDeBoeck\Eidtail\Tests\Support\Fixtures;
+use HansDeBoeck\Eidtail\VerificationException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

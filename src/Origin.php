@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail;
+namespace HansDeBoeck\Eidtail;
 
 /**
  * Hulpfuncties voor de herkomst (origin) van een website, zoals de browser

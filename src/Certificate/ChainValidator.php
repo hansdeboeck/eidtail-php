@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Certificate;
+namespace HansDeBoeck\Eidtail\Certificate;
 
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /**
  * Controleert een keten van een eindcertificaat naar een vertrouwde root.

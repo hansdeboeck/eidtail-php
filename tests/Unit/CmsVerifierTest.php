@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Tests\Unit;
+namespace HansDeBoeck\Eidtail\Tests\Unit;
 
-use Deboeck\Eidtail\Certificate\TrustStore;
-use Deboeck\Eidtail\Clock\FixedClock;
-use Deboeck\Eidtail\Revocation\NullChecker;
-use Deboeck\Eidtail\Signature\CmsVerifier;
-use Deboeck\Eidtail\Tests\Support\Fixtures;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Certificate\TrustStore;
+use HansDeBoeck\Eidtail\Clock\FixedClock;
+use HansDeBoeck\Eidtail\Revocation\NullChecker;
+use HansDeBoeck\Eidtail\Signature\CmsVerifier;
+use HansDeBoeck\Eidtail\Tests\Support\Fixtures;
+use HansDeBoeck\Eidtail\VerificationException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -47,7 +47,7 @@ final class CmsVerifierTest extends TestCase
         self::assertTrue($result->nonRepudiation);
         self::assertNotNull($result->signingTime);
         self::assertCount(3, $result->chain);
-        self::assertSame(\Deboeck\Eidtail\Certificate\Certificate::load($card['root'])->fingerprint(), $result->chain[2]->fingerprint());
+        self::assertSame(\HansDeBoeck\Eidtail\Certificate\Certificate::load($card['root'])->fingerprint(), $result->chain[2]->fingerprint());
         self::assertSame('unchecked', $result->revocation);
     }
 

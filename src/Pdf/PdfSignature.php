@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Pdf;
+namespace HansDeBoeck\Eidtail\Pdf;
 
-use Deboeck\Eidtail\Signature\CmsResult;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Signature\CmsResult;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /** Een handtekening in een PDF, met de uitkomst van de controle. */
 final class PdfSignature

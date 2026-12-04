@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\TrustedList;
+namespace HansDeBoeck\Eidtail\TrustedList;
 
-use Deboeck\Eidtail\Certificate\Certificate;
-use Deboeck\Eidtail\Certificate\TrustStore;
-use Deboeck\Eidtail\Clock\Clock;
-use Deboeck\Eidtail\Clock\SystemClock;
-use Deboeck\Eidtail\VerificationException;
+use HansDeBoeck\Eidtail\Certificate\Certificate;
+use HansDeBoeck\Eidtail\Certificate\TrustStore;
+use HansDeBoeck\Eidtail\Clock\Clock;
+use HansDeBoeck\Eidtail\Clock\SystemClock;
+use HansDeBoeck\Eidtail\VerificationException;
 
 /**
  * De gekwalificeerde CA's uit de EU Trusted List, met een cache op schijf.

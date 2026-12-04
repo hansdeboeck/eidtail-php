@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Deboeck\Eidtail\Authentication;
+namespace HansDeBoeck\Eidtail\Authentication;
 
 /** Resultaat van een geslaagde aanmelding. */
 final class Result
